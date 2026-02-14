@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer & Order Details</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #007BFF;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<h2 align="center">Customer & Order Information</h2>
+
+<table>
+    <tr>
+        <th>Customer ID</th>
+        <th>Name</th>
+        <th>Phone</th>
+        <th>Email</th>
+        <th>Address</th>
+        <th>Order ID</th>
+        <th>Amount</th>
+        <th>Status</th>
+    </tr>
+
+    {% for row in records %}
+    <tr>
+        <td>{{ row[0] }}</td>
+        <td>{{ row[1] }}</td>
+        <td>{{ row[2] }}</td>
+        <td>{{ row[3] }}</td>
+        <td>{{ row[4] }}</td>
+        <td>{{ row[5] if row[5] else 'No Order' }}</td>
+        <td>{{ row[6] if row[6] else '-' }}</td>
+        <td>{{ row[7] if row[7] else '-' }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+<center><a href="/">Back to Home</a></center>
+
+</body>
+</html>
