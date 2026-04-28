@@ -1,55 +1,109 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
     <title>Customer & Order Details</title>
+
     <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .table-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+
         table {
             border-collapse: collapse;
             width: 100%;
+            min-width: 900px;
         }
+
         th, td {
-            border: 1px solid black;
-            padding: 8px;
+            border: 1px solid #ddd;
+            padding: 10px;
             text-align: center;
         }
+
         th {
             background-color: #007BFF;
             color: white;
         }
+
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        tr:hover {
+            background-color: #eef3ff;
+        }
+
+        .status {
+            font-weight: bold;
+            color: #555;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #007BFF;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
     </style>
 </head>
+
 <body>
 
-<h2 align="center">Customer & Order Information</h2>
+<h2>Customer & Order Information</h2>
 
-<table>
-    <tr>
-        <th>Customer ID</th>
-        <th>Name</th>
-        <th>Phone</th>
-        <th>Email</th>
-        <th>Address</th>
-        <th>Order ID</th>
-        <th>Amount</th>
-        <th>Status</th>
-    </tr>
+<div class="table-container">
+    <table>
+        <tr>
+            <th>Customer ID</th>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Address</th>
+            <th>Order ID</th>
+            <th>Amount</th>
+            <th>Status</th>
+        </tr>
 
-    {% for row in records %}
-    <tr>
-        <td>{{ row[0] }}</td>
-        <td>{{ row[1] }}</td>
-        <td>{{ row[2] }}</td>
-        <td>{{ row[3] }}</td>
-        <td>{{ row[4] }}</td>
-        <td>{{ row[5] if row[5] else 'No Order' }}</td>
-        <td>{{ row[6] if row[6] else '-' }}</td>
-        <td>{{ row[7] if row[7] else '-' }}</td>
-    </tr>
-    {% endfor %}
-</table>
+        {% for row in records %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+            <td>{{ row[2] }}</td>
+            <td>{{ row[3] }}</td>
+            <td>{{ row[4] }}</td>
+            <td>{{ row[5] if row[5] else 'No Order' }}</td>
+            <td>{{ row[6] if row[6] else '-' }}</td>
+            <td class="status">{{ row[7] if row[7] else '-' }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
 
-<br>
-<center><a href="/">Back to Home</a></center>
+<a class="back-link" href="/">← Back to Home</a>
 
 </body>
 </html>

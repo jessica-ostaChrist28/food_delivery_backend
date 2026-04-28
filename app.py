@@ -19,6 +19,7 @@ def add_customer():
         email = request.form['email']
         address = request.form['address']
 
+        con = None
         try:
             con = get_connection()
             cur = con.cursor()
@@ -30,12 +31,14 @@ def add_customer():
 
             con.commit()
             cur.close()
-            con.close()
 
             return "Customer Added Successfully"
 
         except Exception as e:
             return f"Error: {str(e)}"
+        finally:
+            if con:
+                con.close()
 
     return render_template('add_customer.html')
 
@@ -46,24 +49,31 @@ def delete_customer():
     if request.method == 'POST':
         cid = request.form['customer_id']
 
-        con = get_connection()
-        cur = con.cursor()
+        con = None
+        try:
+            con = get_connection()
+            cur = con.cursor()
 
-        cur.execute("""
-            DELETE FROM Customer
-            WHERE customer_id = :1
-        """, (cid,))
+            cur.execute("""
+                DELETE FROM Customer
+                WHERE customer_id = :1
+            """, (cid,))
 
-        if cur.rowcount == 0:
-            msg = "Customer ID not found"
-        else:
-            msg = "Customer Deleted Successfully"
+            if cur.rowcount == 0:
+                msg = "Customer ID not found"
+            else:
+                msg = "Customer Deleted Successfully"
 
-        con.commit()
-        cur.close()
-        con.close()
+            con.commit()
+            cur.close()
 
-        return msg
+            return msg
+
+        except Exception as e:
+            return f"Error: {str(e)}"
+        finally:
+            if con:
+                con.close()
 
     return render_template('delete_customer.html')
 
@@ -78,6 +88,7 @@ def place_order():
         agent_id = request.form['agent_id']
         amount = request.form['amount']
 
+        con = None
         try:
             con = get_connection()
             cur = con.cursor()
@@ -89,12 +100,14 @@ def place_order():
 
             con.commit()
             cur.close()
-            con.close()
 
             return "Order Placed Successfully"
 
         except Exception as e:
             return f"Error: {str(e)}"
+        finally:
+            if con:
+                con.close()
 
     return render_template('place_order.html')
 
@@ -102,24 +115,30 @@ def place_order():
 # ---------------- SHOW CUSTOMERS & ORDERS ----------------
 @app.route('/show_customers')
 def show_customers():
-    con = get_connection()
-    cur = con.cursor()
+    con = None
+    try:
+        con = get_connection()
+        cur = con.cursor()
 
-    cur.execute("""
-        SELECT c.customer_id, c.name, c.phone, c.email, c.address,
-               o.order_id, o.total_amount, o.order_status
-        FROM Customer c
-        LEFT JOIN Orders o
-        ON c.customer_id = o.customer_id
-        ORDER BY c.customer_id
-    """)
+        cur.execute("""
+            SELECT c.customer_id, c.name, c.phone, c.email, c.address,
+                   o.order_id, o.total_amount, o.order_status
+            FROM Customer c
+            LEFT JOIN Orders o
+            ON c.customer_id = o.customer_id
+            ORDER BY c.customer_id
+        """)
 
-    records = cur.fetchall()
+        records = cur.fetchall()
+        cur.close()
 
-    cur.close()
-    con.close()
+        return render_template('show_customer.html', records=records)
 
-    return render_template('show_customer.html', records=records)
+    except Exception as e:
+        return f"Error: {str(e)}"
+    finally:
+        if con:
+            con.close()
 
 
 # ---------------- RUN APP ----------------
