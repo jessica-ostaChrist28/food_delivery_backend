@@ -2,44 +2,95 @@
 <html>
 <head>
     <title>Food Delivery System</title>
+
     <style>
         body {
-            font-family: Arial;
-            background-color: #f4f4f4;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #f4f4f4, #e9ecef);
             text-align: center;
         }
+
         .container {
-            margin-top: 100px;
+            margin-top: 80px;
+            padding: 20px;
         }
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        h3 {
+            color: #666;
+            margin-bottom: 40px;
+            font-weight: normal;
+        }
+
+        .card {
+            background: white;
+            width: 320px;
+            margin: 15px auto;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+
         a {
             display: block;
-            margin: 15px;
-            font-size: 18px;
             text-decoration: none;
             color: white;
             background: #007BFF;
-            padding: 10px;
-            width: 220px;
-            margin-left: auto;
-            margin-right: auto;
-            border-radius: 5px;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: background 0.3s ease;
         }
+
         a:hover {
             background: #0056b3;
         }
+
+        .footer {
+            margin-top: 40px;
+            font-size: 14px;
+            color: #888;
+        }
     </style>
 </head>
+
 <body>
 
 <div class="container">
-    <h1>🍔 Food Delivery System</h1>
+    <h1>Food Delivery System</h1>
     <h3>DBMS Mini Project</h3>
 
-    <a href="/add_customer">Add Customer</a>
-    <a href="/delete_customer">Delete Customer</a>
-    <a href="/place_order">Place Order</a>
-    <a href="/show_customers">Show Customers</a>
+    <div class="card">
+        <a href="/add_customer">Add Customer</a>
+    </div>
 
+    <div class="card">
+        <a href="/delete_customer">Delete Customer</a>
+    </div>
+
+    <div class="card">
+        <a href="/place_order">Place Order</a>
+    </div>
+
+    <div class="card">
+        <a href="/show_customers">Show Customers</a>
+    </div>
+
+    <div class="footer">
+        Built using Flask + MySQL
+    </div>
 </div>
 
 </body>

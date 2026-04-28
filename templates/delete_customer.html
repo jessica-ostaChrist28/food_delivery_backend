@@ -1,15 +1,88 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
     <title>Delete Customer</title>
-</head>
-<body>
-<h2>Delete Customer</h2>
 
-<form method="POST">
-    Customer ID: <input type="number" name="customer_id" required><br><br>
-    <button type="submit">Delete Customer</button>
-</form>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .form-container {
+            background: #fff;
+            padding: 25px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 320px;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #d9534f;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+            text-align: left;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 10px;
+            background: #d9534f;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #c9302c;
+        }
+
+        .warning {
+            font-size: 13px;
+            color: #777;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="form-container">
+    <h2>Delete Customer</h2>
+
+    <form method="POST">
+        <label>Customer ID</label>
+        <input type="number" name="customer_id" required>
+
+        <button type="submit">Delete Customer</button>
+    </form>
+
+    <div class="warning">
+        ⚠️ This action is permanent and cannot be undone.
+    </div>
+</div>
 
 </body>
 </html>
